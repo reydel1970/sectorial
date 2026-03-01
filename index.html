@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SECTORIAL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- iPhone PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SECTORIAL">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+    .card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+    input { width: 100%; padding: 8px; margin-top: 5px; }
+    button { padding: 10px; width: 100%; background: #007aff; color: white; border: none; border-radius: 8px; }
+  </style>
+</head>
+
+<body>
+<h2>SECTORIAL</h2>
+
+<div class="card">
+  <label>Width (mm)</label>
+  <input id="W" value="15.86">
+
+  <label>Depth (mm)</label>
+  <input id="D" value="11.61">
+
+  <label>Corner radius</label>
+  <input id="r" value="1.64">
+
+  <button onclick="calc()">Calculate</button>
+</div>
+
+<div class="card" id="out"></div>
+
+<script>
+function calc(){
+  let W = parseFloat(W.value);
+  let D = parseFloat(D.value);
+  let r = parseFloat(r.value);
+
+  let fast = 0.65 * W;
+  let iec = 0.646 * W + 0.12 * r;
+  let ultra = 0.643 * W + 0.15 * r + 0.02 * D;
+
+  out.innerHTML = `
+  <b>Fast:</b> ${fast.toFixed(2)} mm<br>
+  <b>IEC:</b> ${iec.toFixed(2)} mm<br>
+  <b>Ultra:</b> ${ultra.toFixed(2)} mm
+  `;
+}
+</script>
+</body>
+</html>
