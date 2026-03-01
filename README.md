@@ -1,0 +1,2 @@
+# sectorial
+Calculo de sectoriales 
